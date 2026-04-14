@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+
+{% block title %}MediCare — Trusted Healthcare at Your Fingertips{% endblock %}
+{% block meta_description %}Book doctor appointments online with MediCare. Fast, easy, and reliable healthcare management for patients and hospitals.{% endblock %}
+
+{% block content %}
+
+<!-- ── HERO ─────────────────────────────────────────────────────────────── -->
+<section class="hero-section">
+  <div class="container position-relative" style="z-index:1;">
+    <div class="row align-items-center">
+      <div class="col-lg-7 fade-in-up">
+        <div class="hero-badge">
+          <i class="bi bi-shield-check me-1"></i> Trusted Hospital Management System
+        </div>
+        <h1 class="hero-title">
+          Your Health,<br>Our <span>Priority</span>
+        </h1>
+        <p class="hero-subtitle">
+          Book appointments with top specialists, track your visits, and get
+          emergency support — all from one seamless platform.
+        </p>
+        <div class="hero-cta-group">
+          <a href="{{ url_for('register') }}" class="btn btn-hero-primary">
+            <i class="bi bi-person-plus me-1"></i> Get Started Free
+          </a>
+          <a href="{{ url_for('login') }}" class="btn btn-hero-outline">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <div class="hero-stat-value">6+</div>
+            <div class="hero-stat-label">Specialists</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-value">3</div>
+            <div class="hero-stat-label">Daily Slots</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-value">24/7</div>
+            <div class="hero-stat-label">Emergency Line</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5 text-center mt-5 mt-lg-0 fade-in-up" style="animation-delay:.15s;">
+        <div style="font-size:11rem; line-height:1; filter:drop-shadow(0 8px 24px rgba(0,0,0,.3));">
+          🏥
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ──────────────────────────────────────────────────────── -->
+<section class="py-5" style="background:#fff;">
+  <div class="container py-3">
+    <div class="text-center mb-5">
+      <p class="text-primary fw-semibold mb-1" style="letter-spacing:1px; font-size:.85rem;">SIMPLE PROCESS</p>
+      <h2 class="section-title">How It Works</h2>
+      <div class="divider-line mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 fade-in-up">
+        <div class="card feature-card border-0 shadow-sm h-100 p-3">
+          <div class="card-body text-center">
+            <div class="feature-icon-wrap mx-auto">
+              <i class="bi bi-person-plus-fill"></i>
+            </div>
+            <h5 class="fw-bold mb-2">1. Register</h5>
+            <p class="text-muted mb-0">Create your free patient account in under a minute. No paperwork required.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up" style="animation-delay:.1s;">
+        <div class="card feature-card border-0 shadow-sm h-100 p-3">
+          <div class="card-body text-center">
+            <div class="feature-icon-wrap mx-auto">
+              <i class="bi bi-search-heart"></i>
+            </div>
+            <h5 class="fw-bold mb-2">2. Find a Doctor</h5>
+            <p class="text-muted mb-0">Browse available specialists, check their experience and real-time availability.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up" style="animation-delay:.2s;">
+        <div class="card feature-card border-0 shadow-sm h-100 p-3">
+          <div class="card-body text-center">
+            <div class="feature-icon-wrap mx-auto">
+              <i class="bi bi-calendar2-check-fill"></i>
+            </div>
+            <h5 class="fw-bold mb-2">3. Book & Track</h5>
+            <p class="text-muted mb-0">Choose your preferred date and time slot. Track your appointment status live.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ──────────────────────────────────────────────────────────── -->
+<section class="py-5" style="background: var(--body-bg);">
+  <div class="container py-3">
+    <div class="text-center mb-5">
+      <p class="text-primary fw-semibold mb-1" style="letter-spacing:1px; font-size:.85rem;">EVERYTHING YOU NEED</p>
+      <h2 class="section-title">Key Features</h2>
+      <div class="divider-line mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      {% set features = [
+        ('bi-calendar-heart-fill', 'Online Booking', 'Book appointments anytime without waiting in line.'),
+        ('bi-clock-history',       'Real-Time Status', 'Get instant updates when your appointment is approved or rejected.'),
+        ('bi-person-badge-fill',   'Verified Doctors', 'All doctors are verified with their specializations and years of experience.'),
+        ('bi-shield-lock-fill',    'Secure & Private', 'Your health data is protected with encrypted passwords and secure sessions.'),
+        ('bi-geo-alt-fill',        'Hospital Location', 'Find us easily with Google Maps integration.'),
+        ('bi-telephone-fill',      'Emergency Contact', 'Immediate access to emergency numbers 24/7.')
+      ] %}
+      {% for icon, title, desc in features %}
+      <div class="col-md-4 col-sm-6">
+        <div class="d-flex gap-3 align-items-start">
+          <div class="feature-icon-wrap flex-shrink-0" style="min-width:48px; height:48px; font-size:1.2rem;">
+            <i class="bi {{ icon }}"></i>
+          </div>
+          <div>
+            <h6 class="fw-bold mb-1">{{ title }}</h6>
+            <p class="text-muted mb-0" style="font-size:.9rem;">{{ desc }}</p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ── EMERGENCY BANNER ──────────────────────────────────────────────────── -->
+<section style="background: linear-gradient(135deg, #dc3545, #7f0000); color:#fff; padding:3rem 0;">
+  <div class="container text-center">
+    <i class="bi bi-telephone-outbound-fill" style="font-size:2.5rem;"></i>
+    <h3 class="fw-bold mt-3 mb-1">Medical Emergency?</h3>
+    <p class="mb-4" style="opacity:.85; font-size:1.05rem;">Call the ambulance immediately. We're here 24/7.</p>
+    <a href="{{ url_for('emergency') }}" class="btn btn-light fw-semibold px-4 py-2" style="border-radius:50px;">
+      <i class="bi bi-exclamation-triangle-fill text-danger me-1"></i> Emergency Info
+    </a>
+    <span class="text-white mx-3" style="opacity:.4;">|</span>
+    <a href="{{ url_for('hospital') }}" class="btn btn-outline-light fw-semibold px-4 py-2" style="border-radius:50px;">
+      <i class="bi bi-geo-alt me-1"></i> Find Hospital
+    </a>
+  </div>
+</section>
+
+{% endblock %}

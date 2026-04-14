@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}Doctor Login — MediCare{% endblock %}
+{% block meta_description %}Doctor portal login for MediCare hospital management system.{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper" style="background: linear-gradient(135deg, #0a2e2e 0%, #0d6b5e 100%);">
+  <div class="auth-card card fade-in-up">
+
+    <!-- Header -->
+    <div class="auth-header" style="background: linear-gradient(135deg, #0a2e2e, #0d6b5e);">
+      <i class="bi bi-stethoscope auth-icon" style="color:#20c997;"></i>
+      <h2 class="h4 fw-bold mb-1">Doctor Portal</h2>
+      <p class="mb-0" style="opacity:.85; font-size:.9rem;">Sign in to manage your appointments</p>
+      <span class="mt-2 d-inline-block px-3 py-1 rounded-pill fw-semibold"
+            style="background:rgba(32,201,151,.2); color:#20c997; font-size:.8rem; letter-spacing:.06em;">
+        🩺 DOCTOR
+      </span>
+    </div>
+
+    <!-- Body -->
+    <div class="auth-body">
+      <form method="POST" action="{{ url_for('doctor_login') }}">
+
+        <div class="mb-3">
+          <label class="form-label" for="email">Email Address</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+            <input type="email" class="form-control" id="email" name="email"
+                   placeholder="doctor@medicare.com" required autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+            <input type="password" class="form-control" id="password" name="password"
+                   placeholder="Enter password" required autocomplete="current-password" />
+            <button class="btn btn-outline-secondary" type="button" id="togglePwd" tabindex="-1">
+              <i class="bi bi-eye" id="toggleIcon"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn w-100 py-2 fw-bold text-white"
+                style="background: linear-gradient(135deg,#0d6b5e,#20c997);">
+          <i class="bi bi-box-arrow-in-right me-1"></i> Sign In as Doctor
+        </button>
+      </form>
+
+      <hr class="my-3" />
+      <p class="text-center text-muted mb-0" style="font-size:.85rem;">
+        <a href="{{ url_for('login') }}" class="text-muted">
+          <i class="bi bi-person me-1"></i> Patient Login
+        </a>
+        &nbsp;|&nbsp;
+        <a href="{{ url_for('admin_login') }}" class="text-muted">
+          <i class="bi bi-shield me-1"></i> Admin Login
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.getElementById('togglePwd').addEventListener('click', function () {
+    const pwd  = document.getElementById('password');
+    const icon = document.getElementById('toggleIcon');
+    pwd.type = pwd.type === 'password' ? 'text' : 'password';
+    icon.className = pwd.type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';
+  });
+</script>
+{% endblock %}

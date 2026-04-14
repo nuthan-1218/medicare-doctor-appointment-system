@@ -1,0 +1,294 @@
+🏥 Product Requirements Document (PRD)
+
+Project: Doctor Appointment & Hospital Management System
+
+---
+
+1. 📌 Overview
+
+The Doctor Appointment System is a web-based application that allows patients to:
+
+- Register and log in
+- View available doctors
+- Check doctor availability
+- Book appointments
+- Track appointment status
+
+Doctors/Admin can:
+
+- View patient requests
+- Approve or reject appointments
+- Manage doctor availability
+- Monitor daily patient flow
+
+---
+
+2. 🎯 Goals
+
+Primary Goals
+
+- Simplify hospital appointment booking
+- Reduce manual workload
+- Provide real-time doctor availability
+- Allow admin control over appointments
+
+Secondary Goals
+
+- Improve user experience
+- Provide emergency information
+- Show hospital location
+
+---
+
+3. 👥 Users
+
+1. Patient
+
+- Registers and logs in
+- Views doctors
+- Books appointments
+- Checks status (Pending / Approved / Rejected)
+
+2. Admin (Superuser)
+
+- Separate superuser account (not tied to a specific doctor)
+- Views all registered patients
+- Views and manages all appointments across all doctors
+- Approves or rejects patient appointment requests
+- Manages doctor profiles and availability (Available / On Leave)
+- Can bulk-reject appointments when a doctor is on leave
+
+---
+
+4. ⚙️ Features
+
+4.1 Authentication
+
+- Patient Registration (with input validation)
+- Patient Login (with hashed password verification)
+- Admin Login (with hashed password verification)
+- Session management for all logged-in users (Flask sessions)
+- Logout for both Patient and Admin
+
+---
+
+4.2 Patient Features
+
+View Doctors
+
+- Name
+- Specialization
+- Experience
+- Availability Status
+
+Check Availability
+
+- Available → can book
+- On Leave → cannot book
+
+Book Appointment
+
+- Select doctor (only shows available doctors)
+- Select date (must be a future date)
+- Select time slot (Morning / Afternoon / Evening)
+- Submit request
+- Validation: cannot double-book same doctor + date + time slot
+
+View Dashboard
+
+- List of appointments
+- Status:
+  - Pending
+  - Approved
+  - Rejected
+
+---
+
+4.3 Admin Features
+
+View Patients
+
+- List all registered users
+
+View Appointments
+
+- Doctor name
+- Patient name
+- Date
+- Status
+
+Approve / Reject
+
+- Approve → patient confirmed
+- Reject → patient informed
+
+Reject All (Leave Mode)
+
+- If doctor unavailable:
+  - Reject all today's appointments
+
+---
+
+4.4 Hospital Info
+
+Hospital Location
+
+- Google Maps integration
+
+Emergency Page
+
+- Ambulance number (108)
+- Contact details
+
+---
+
+5. 🗄️ Database Design
+
+Table: patients
+
+- id (INT, PK, AUTO_INCREMENT)
+- name (VARCHAR, NOT NULL)
+- email (VARCHAR, UNIQUE, NOT NULL)
+- phone (VARCHAR(10), NOT NULL)
+- password (VARCHAR — stored as bcrypt hash, NOT plain text)
+
+---
+
+Table: doctors
+
+- id (INT, PK, AUTO_INCREMENT)
+- name (VARCHAR, NOT NULL)
+- specialization (VARCHAR, NOT NULL)
+- experience (INT, years)
+- availability (ENUM: 'Available' / 'On Leave', DEFAULT 'Available')
+
+---
+
+Table: appointments
+
+- id (INT, PK, AUTO_INCREMENT)
+- patient_id (INT, FK → patients.id, NOT NULL)
+- doctor_id (INT, FK → doctors.id, NOT NULL)
+- appointment_date (DATE, must be a future date)
+- time_slot (ENUM: 'Morning' / 'Afternoon' / 'Evening', NOT NULL)
+- status (ENUM: 'Pending' / 'Approved' / 'Rejected', DEFAULT 'Pending')
+- UNIQUE constraint on (doctor_id, appointment_date, time_slot) — prevents double-booking
+
+---
+
+Table: admins
+
+- id (INT, PK, AUTO_INCREMENT)
+- username (VARCHAR, UNIQUE, NOT NULL)
+- password (VARCHAR — stored as bcrypt hash, NOT plain text)
+
+---
+
+6. 🔄 System Flow
+
+Patient Flow
+
+Register → Login → Dashboard → View Doctors
+→ Check Availability → Book Appointment
+→ Status = Pending → Wait for approval
+
+---
+
+Admin Flow
+
+Login → View Appointments
+→ Approve / Reject
+→ Update availability
+
+---
+
+7. 🧱 Tech Stack
+
+Backend:
+
+- Python Flask
+- Flask-Session (session management)
+- Werkzeug / bcrypt (password hashing)
+- Flask-MySQLdb or PyMySQL (DB connector)
+
+Database:
+
+- MySQL
+
+Frontend:
+
+- HTML
+- CSS
+- Bootstrap
+- JavaScript (form validation, dynamic UI)
+
+---
+
+7.1 🔒 Security Requirements
+
+- All passwords MUST be hashed using bcrypt before storing
+- No plain-text passwords anywhere in the codebase or database
+- All routes that require login MUST check for a valid session
+- Admin routes MUST verify admin session separately from patient session
+- SQL queries MUST use parameterized statements (no raw string formatting)
+- Form inputs MUST be validated both client-side (JS) and server-side (Flask)
+
+---
+
+7.2 ✅ Input Validation Rules
+
+- Name: required, alphabets only, min 2 characters
+- Email: required, valid email format, unique
+- Phone: required, exactly 10 digits
+- Password: required, minimum 6 characters
+- Appointment date: required, must be today or a future date
+- Time slot: required, must be one of Morning / Afternoon / Evening
+
+---
+
+8. 📁 Project Structure
+
+doctor-appointment-system/
+│
+├── app.py
+│
+├── templates/
+│   ├── index.html
+│   ├── register.html
+│   ├── login.html
+│   ├── dashboard.html
+│   ├── doctors.html
+│   ├── book_appointment.html
+│   ├── admin_login.html
+│   ├── admin_dashboard.html
+│   ├── hospital_location.html
+│   └── emergency.html
+│
+├── static/
+│   ├── style.css
+│   └── script.js
+
+---
+
+9. 🚀 Future Improvements (Optional)
+
+- Time-slot booking (10:00 AM – 5:00 PM)
+- SMS/email notifications
+- Doctor login panel
+- Online consultation
+- Payment integration
+
+---
+
+10. ✅ Success Criteria
+
+- Patient can register and login
+- Doctor list is visible
+- Appointment can be booked
+- Admin can approve/reject
+- Status updates correctly
+- System runs without errors
+
+---
+
+END OF PRD

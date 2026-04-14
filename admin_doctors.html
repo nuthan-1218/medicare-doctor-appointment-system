@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% block title %}Manage Doctors — MediCare Admin{% endblock %}
+{% block meta_description %}Manage doctor availability and appointments in MediCare hospital management system.{% endblock %}
+
+{% block content %}
+
+<div class="page-header" style="background: linear-gradient(135deg, #0d1b2a, #1a3a6c);">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+      <div>
+        <h1><i class="bi bi-person-badge-fill me-2"></i>Manage Doctors</h1>
+        <p class="mb-0">Toggle availability and manage leave mode for each doctor.</p>
+      </div>
+      <a href="{{ url_for('admin_add_doctor') }}" class="btn btn-warning fw-semibold">
+        <i class="bi bi-person-plus-fill me-1"></i> Add New Doctor
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="card border-0 shadow-sm">
+    <div class="card-header d-flex align-items-center justify-content-between">
+      <span>
+        <i class="bi bi-table me-2"></i>Doctor Roster
+        <span class="badge bg-light text-dark ms-2">{{ doctors|length }}</span>
+      </span>
+    </div>
+    <div class="card-body p-0">
+      {% if doctors %}
+      <div class="table-responsive">
+        <table class="table table-custom mb-0">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Doctor Name</th>
+              <th>Specialization</th>
+              <th>Experience</th>
+              <th>Availability</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for doctor in doctors %}
+            <tr>
+              <td class="text-muted">{{ loop.index }}</td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div style="width:36px; height:36px; background:var(--primary-light); border-radius:50%;
+                              display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                    <i class="bi bi-person-fill text-primary"></i>
+                  </div>
+                  <span class="fw-semibold">{{ doctor.name }}</span>
+                </div>
+              </td>
+              <td>{{ doctor.specialization }}</td>
+              <td>
+                <i class="bi bi-award text-warning me-1"></i>
+                {{ doctor.experience }} yr{{ 's' if doctor.experience != 1 }}
+              </td>
+              <td>
+                {% if doctor.availability == 'Available' %}
+                  <span class="status-badge badge-approved">
+                    <i class="bi bi-check-circle-fill"></i> Available
+                  </span>
+                {% else %}
+                  <span class="status-badge badge-rejected">
+                    <i class="bi bi-x-circle-fill"></i> On Leave
+                  </span>
+                {% endif %}
+              </td>
+              <td>
+                <div class="d-flex gap-1 justify-content-center flex-wrap">
+
+                  <!-- Toggle availability -->
+                  <form method="POST" action="{{ url_for('toggle_availability', doctor_id=doctor.id) }}" class="d-inline">
+                    <button type="submit" class="btn btn-sm fw-semibold
+                      {% if doctor.availability == 'Available' %}btn-warning{% else %}btn-success{% endif %}"
+                      data-confirm="{% if doctor.availability == 'Available' %}Mark Dr. {{ doctor.name }} as On Leave?{% else %}Mark Dr. {{ doctor.name }} as Available again?{% endif %}">
+                      {% if doctor.availability == 'Available' %}
+                        <i class="bi bi-calendar-x me-1"></i>Set Leave
+                      {% else %}
+                        <i class="bi bi-calendar-check me-1"></i>Set Available
+                      {% endif %}
+                    </button>
+                  </form>
+
+                  <!-- Reject all pending -->
+                  {% if doctor.availability == 'On Leave' %}
+                  <form method="POST" action="{{ url_for('reject_all_appointments', doctor_id=doctor.id) }}" class="d-inline">
+                    <button type="submit" class="btn btn-danger btn-sm fw-semibold"
+                            data-confirm="Reject ALL pending appointments for Dr. {{ doctor.name }}? This cannot be undone.">
+                      <i class="bi bi-slash-circle me-1"></i>Reject All
+                    </button>
+                  </form>
+                  {% endif %}
+
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="text-center py-5 text-muted">
+        <i class="bi bi-person-badge" style="font-size:3.5rem;"></i>
+        <h5 class="mt-3">No doctors added yet</h5>
+        <p style="font-size:.9rem;">Add your first doctor to get started.</p>
+        <a href="{{ url_for('admin_add_doctor') }}" class="btn btn-primary">
+          <i class="bi bi-person-plus me-1"></i> Add Doctor
+        </a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

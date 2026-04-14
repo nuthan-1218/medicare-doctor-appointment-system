@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% block title %}Emergency Contacts — MediCare{% endblock %}
+{% block meta_description %}Emergency helpline numbers and contacts for MediCare hospital. Ambulance: 108.{% endblock %}
+
+{% block content %}
+
+<!-- Emergency Hero -->
+<section class="emergency-hero">
+  <div class="container">
+    <div class="fade-in-up">
+      <i class="bi bi-exclamation-triangle-fill" style="font-size:3rem; opacity:.9;"></i>
+      <h1 class="display-5 fw-bold mt-3 mb-2">Emergency Services</h1>
+      <p style="opacity:.85; font-size:1.05rem; max-width:500px; margin:0 auto;">
+        In case of a medical emergency, call immediately. Do not wait.
+      </p>
+    </div>
+
+    <!-- Big ambulance number -->
+    <div class="mt-4">
+      <p style="opacity:.7; font-size:.9rem; letter-spacing:2px; text-transform:uppercase;">Ambulance Helpline</p>
+      <div class="emergency-number">108</div>
+      <p class="mt-2" style="opacity:.75; font-size:.95rem;">Free · 24/7 · All India Emergency Service</p>
+    </div>
+  </div>
+</section>
+
+<div class="container py-5">
+  <div class="row g-4 justify-content-center">
+
+    <!-- Ambulance Card -->
+    <div class="col-md-4 fade-in-up">
+      <div class="card emergency-card h-100 text-center p-4">
+        <div class="mb-3" style="font-size:3rem;">🚑</div>
+        <h5 class="fw-bold text-danger mb-1">Ambulance</h5>
+        <div class="display-6 fw-bold text-dark my-2">108</div>
+        <p class="text-muted mb-3" style="font-size:.88rem;">
+          Free emergency ambulance service available 24 hours, 7 days a week across India.
+        </p>
+        <a href="tel:108" class="btn btn-danger fw-semibold w-100">
+          <i class="bi bi-telephone-fill me-1"></i> Call 108
+        </a>
+      </div>
+    </div>
+
+    <!-- Police Card -->
+    <div class="col-md-4 fade-in-up" style="animation-delay:.1s;">
+      <div class="card emergency-card h-100 text-center p-4">
+        <div class="mb-3" style="font-size:3rem;">👮</div>
+        <h5 class="fw-bold text-primary mb-1">Police</h5>
+        <div class="display-6 fw-bold text-dark my-2">100</div>
+        <p class="text-muted mb-3" style="font-size:.88rem;">
+          For emergencies involving violence, accidents, or immediate threat to life or property.
+        </p>
+        <a href="tel:100" class="btn btn-primary fw-semibold w-100">
+          <i class="bi bi-telephone-fill me-1"></i> Call 100
+        </a>
+      </div>
+    </div>
+
+    <!-- Hospital Direct Card -->
+    <div class="col-md-4 fade-in-up" style="animation-delay:.2s;">
+      <div class="card emergency-card h-100 text-center p-4">
+        <div class="mb-3" style="font-size:3rem;">🏥</div>
+        <h5 class="fw-bold text-success mb-1">Hospital Direct</h5>
+        <div class="display-6 fw-bold text-dark my-2" style="font-size:1.8rem;">+91-9876543210</div>
+        <p class="text-muted mb-3" style="font-size:.88rem;">
+          Contact MediCare hospital directly for urgent appointments or medical advice.
+        </p>
+        <a href="tel:+919876543210" class="btn btn-success fw-semibold w-100">
+          <i class="bi bi-telephone-fill me-1"></i> Call Hospital
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Emergency Steps -->
+  <div class="card border-0 shadow-sm mt-5 fade-in-up">
+    <div class="card-header" style="background: linear-gradient(135deg, #dc3545, #7f0000);">
+      <i class="bi bi-heart-pulse-fill me-2"></i>What To Do in a Medical Emergency
+    </div>
+    <div class="card-body p-4">
+      <div class="row g-4">
+        {% set steps = [
+          ('1', 'bi-telephone-fill text-danger', 'Call 108 Immediately', 'Do not delay. Call the emergency ambulance first and describe the situation clearly.'),
+          ('2', 'bi-person-check-fill text-primary', 'Stay With the Patient', 'Keep the patient calm and still. Do not move them unless there is immediate danger.'),
+          ('3', 'bi-geo-alt-fill text-success', 'Share Your Location', 'Give the operator your exact address or share your live GPS location.'),
+          ('4', 'bi-heart-fill text-danger', 'First Aid if Trained', 'If you are trained in CPR or first aid, begin immediately while waiting for the ambulance.')
+        ] %}
+        {% for num, icon_class, title, desc in steps %}
+        <div class="col-md-6">
+          <div class="d-flex gap-3 align-items-start">
+            <div style="background:#fde8e8; border-radius:50%; width:42px; height:42px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">
+              <i class="bi {{ icon_class }}"></i>
+            </div>
+            <div>
+              <h6 class="fw-bold mb-1">{{ num }}. {{ title }}</h6>
+              <p class="text-muted mb-0" style="font-size:.88rem;">{{ desc }}</p>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

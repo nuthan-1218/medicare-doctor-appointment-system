@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}Add New Doctor — MediCare Admin{% endblock %}
+{% block meta_description %}Register a new doctor in the MediCare hospital management system.{% endblock %}
+
+{% block content %}
+
+<div class="page-header" style="background: linear-gradient(135deg, #0d1b2a, #1a3a6c);">
+  <div class="container">
+    <h1><i class="bi bi-person-plus-fill me-2"></i>Add New Doctor</h1>
+    <p>Register a new doctor to the MediCare system.</p>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm fade-in-up">
+        <div class="card-header">
+          <i class="bi bi-person-badge me-2"></i>Doctor Details
+        </div>
+        <div class="card-body p-4">
+          <form id="addDoctorForm" method="POST" action="{{ url_for('admin_add_doctor') }}" novalidate>
+
+            <div class="mb-3">
+              <label class="form-label" for="name">Full Name</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                <input type="text" class="form-control" id="name" name="name"
+                       placeholder="e.g. Dr. Ananya Sharma"
+                       value="{{ form_data.get('name', '') }}" required />
+              </div>
+              <div class="form-text">Include "Dr." prefix.</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="specialization">Specialization</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-heart-pulse"></i></span>
+                <input type="text" class="form-control" id="specialization" name="specialization"
+                       placeholder="e.g. Cardiologist"
+                       value="{{ form_data.get('specialization', '') }}" required />
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label" for="experience">Years of Experience</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-award"></i></span>
+                <input type="number" class="form-control" id="experience" name="experience"
+                       placeholder="e.g. 10" min="0" max="60"
+                       value="{{ form_data.get('experience', '') }}" required />
+                <span class="input-group-text">years</span>
+              </div>
+            </div>
+
+            <div class="alert alert-info d-flex gap-2 align-items-start" style="font-size:.88rem;">
+              <i class="bi bi-info-circle-fill mt-1 flex-shrink-0"></i>
+              <span>New doctors are set to <strong>Available</strong> by default.
+              You can change their availability from the Manage Doctors page.</span>
+            </div>
+
+            <div class="d-flex gap-3 mt-3">
+              <button type="submit" class="btn btn-warning fw-bold flex-grow-1 py-2">
+                <i class="bi bi-plus-circle me-1"></i> Add Doctor
+              </button>
+              <a href="{{ url_for('admin_doctors') }}" class="btn btn-outline-secondary px-4">
+                <i class="bi bi-arrow-left me-1"></i> Cancel
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

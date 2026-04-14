@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% block title %}Hospital Location — MediCare{% endblock %}
+{% block meta_description %}Find MediCare hospital on the map. Get directions and contact details.{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <h1><i class="bi bi-geo-alt-fill me-2"></i>Hospital Location</h1>
+    <p>Find us on the map and get directions to MediCare General Hospital.</p>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="row g-4">
+
+    <!-- Map -->
+    <div class="col-lg-8 fade-in-up">
+      <div class="card border-0 shadow-sm overflow-hidden" style="border-radius:var(--radius);">
+        <div class="card-header">
+          <i class="bi bi-map-fill me-2"></i>Interactive Map
+        </div>
+        <!-- Google Maps placeholder embed — replace src with real embed URL if needed -->
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d387193.3059353029!2d-74.25986548248684!3d40.69714941932609!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2sin!4v1711000000000"
+          width="100%"
+          height="420"
+          style="border:0; display:block;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="MediCare Hospital Location">
+        </iframe>
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="col-lg-4 fade-in-up" style="animation-delay:.1s;">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header">
+          <i class="bi bi-info-circle-fill me-2"></i>Hospital Info
+        </div>
+        <div class="card-body p-4">
+
+          <div class="d-flex gap-3 mb-4 align-items-start">
+            <div class="feature-icon-wrap flex-shrink-0" style="width:44px; height:44px; font-size:1.1rem;">
+              <i class="bi bi-geo-alt-fill"></i>
+            </div>
+            <div>
+              <h6 class="fw-bold mb-1">Address</h6>
+              <p class="text-muted mb-0" style="font-size:.88rem;">
+                MediCare General Hospital<br>
+                123 Health Avenue, Medical District<br>
+                City — 500001
+              </p>
+            </div>
+          </div>
+
+          <div class="d-flex gap-3 mb-4 align-items-start">
+            <div class="feature-icon-wrap flex-shrink-0" style="width:44px; height:44px; font-size:1.1rem;">
+              <i class="bi bi-clock-fill"></i>
+            </div>
+            <div>
+              <h6 class="fw-bold mb-1">Working Hours</h6>
+              <p class="text-muted mb-0" style="font-size:.88rem;">
+                Monday – Saturday: 9:00 AM – 7:00 PM<br>
+                Sunday: Emergency only
+              </p>
+            </div>
+          </div>
+
+          <div class="d-flex gap-3 mb-4 align-items-start">
+            <div class="feature-icon-wrap flex-shrink-0" style="width:44px; height:44px; font-size:1.1rem;">
+              <i class="bi bi-telephone-fill"></i>
+            </div>
+            <div>
+              <h6 class="fw-bold mb-1">Contact</h6>
+              <p class="text-muted mb-0" style="font-size:.88rem;">
+                General: +91-9876543210<br>
+                Emergency: 108
+              </p>
+            </div>
+          </div>
+
+          <div class="d-flex gap-3 align-items-start">
+            <div class="feature-icon-wrap flex-shrink-0" style="width:44px; height:44px; font-size:1.1rem;">
+              <i class="bi bi-envelope-fill"></i>
+            </div>
+            <div>
+              <h6 class="fw-bold mb-1">Email</h6>
+              <p class="text-muted mb-0" style="font-size:.88rem;">
+                info@medicare-hospital.in
+              </p>
+            </div>
+          </div>
+
+          <a href="https://maps.google.com" target="_blank"
+             class="btn btn-primary w-100 mt-4 fw-semibold">
+            <i class="bi bi-compass me-1"></i> Get Directions
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

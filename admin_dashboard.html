@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard — MediCare{% endblock %}
+{% block meta_description %}Admin overview dashboard for MediCare hospital management system.{% endblock %}
+
+{% block content %}
+
+<div class="page-header" style="background: linear-gradient(135deg, #0d1b2a, #1a3a6c);">
+  <div class="container">
+    <div class="d-flex align-items-center gap-3">
+      <div>
+        <h1><i class="bi bi-speedometer2 me-2"></i>Admin Dashboard</h1>
+        <p class="mb-0">Welcome, <strong>{{ session.admin_username }}</strong>! Here's today's overview.</p>
+      </div>
+      <span class="admin-tag ms-auto">🛡️ ADMIN</span>
+    </div>
+  </div>
+</div>
+
+<div class="container pb-5">
+
+  <!-- ── Stat Cards ─────────────────────────────────────────────────────── -->
+  <div class="row g-4 mb-4">
+    <div class="col-sm-6 col-xl-4 fade-in-up">
+      <div class="stat-card stat-primary">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="stat-value">{{ total_patients }}</div>
+            <div class="stat-label">Registered Patients</div>
+          </div>
+          <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+        </div>
+        <a href="{{ url_for('admin_patients') }}" class="stretched-link text-white-50"
+           style="font-size:.8rem; position:relative; z-index:1;">View all →</a>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-4 fade-in-up" style="animation-delay:.05s;">
+      <div class="stat-card stat-info">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="stat-value">{{ total_doctors }}</div>
+            <div class="stat-label">Doctors on Roster</div>
+          </div>
+          <div class="stat-icon"><i class="bi bi-person-badge-fill"></i></div>
+        </div>
+        <a href="{{ url_for('admin_doctors') }}" class="text-white-50" style="font-size:.8rem;">View all →</a>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-4 fade-in-up" style="animation-delay:.1s;">
+      <div class="stat-card stat-warning">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="stat-value">{{ pending }}</div>
+            <div class="stat-label">Pending Approvals</div>
+          </div>
+          <div class="stat-icon"><i class="bi bi-clock-history"></i></div>
+        </div>
+        <a href="{{ url_for('admin_appointments', status='Pending') }}" class="text-white-50" style="font-size:.8rem;">Review now →</a>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-6 fade-in-up" style="animation-delay:.15s;">
+      <div class="stat-card stat-success">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="stat-value">{{ approved }}</div>
+            <div class="stat-label">Approved Appointments</div>
+          </div>
+          <div class="stat-icon"><i class="bi bi-calendar-check-fill"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-6 fade-in-up" style="animation-delay:.2s;">
+      <div class="stat-card stat-danger">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="stat-value">{{ rejected }}</div>
+            <div class="stat-label">Rejected Appointments</div>
+          </div>
+          <div class="stat-icon"><i class="bi bi-calendar-x-fill"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Quick Links ────────────────────────────────────────────────────── -->
+  <div class="row g-3 mb-4">
+    <div class="col-12">
+      <h5 class="fw-bold mb-3">Quick Actions</h5>
+    </div>
+    {% set actions = [
+      (url_for('admin_appointments'), 'bi-calendar-check', 'Manage Appointments', 'Approve or reject patient bookings', 'primary'),
+      (url_for('admin_doctors'),      'bi-person-badge',   'Manage Doctors',      'Toggle availability & leave mode', 'success'),
+      (url_for('admin_patients'),     'bi-people',         'View Patients',       'Browse all registered patients',   'info'),
+      (url_for('admin_add_doctor'),   'bi-person-plus',    'Add New Doctor',      'Register a new doctor to the system', 'warning')
+    ] %}
+    {% for href, icon, title, desc, color in actions %}
+    <div class="col-sm-6 col-lg-3">
+      <a href="{{ href }}" class="card border-0 shadow-sm text-decoration-none h-100 p-3 text-center quick-action-card"
+         style="border-radius:var(--radius); transition:all .2s;">
+        <i class="bi {{ icon }} text-{{ color }}" style="font-size:2rem;"></i>
+        <div class="fw-semibold mt-2 mb-1" style="color:#1e2d3d;">{{ title }}</div>
+        <div class="text-muted" style="font-size:.8rem;">{{ desc }}</div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- ── Recent Appointments ───────────────────────────────────────────── -->
+  <div class="card border-0 shadow-sm fade-in-up">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <span><i class="bi bi-clock-history me-2"></i>Recent Appointments (Last 5)</span>
+      <a href="{{ url_for('admin_appointments') }}" class="btn btn-light btn-sm fw-semibold">View All</a>
+    </div>
+    <div class="card-body p-0">
+      {% if recent %}
+      <div class="table-responsive">
+        <table class="table table-custom mb-0">
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Doctor</th>
+              <th>Date</th>
+              <th>Slot</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for a in recent %}
+            <tr>
+              <td class="fw-semibold">{{ a.patient_name }}</td>
+              <td>{{ a.doctor_name }}</td>
+              <td>{{ a.appointment_date.strftime('%d %b %Y') }}</td>
+              <td>{{ a.time_slot }}</td>
+              <td>
+                {% if a.status == 'Pending' %}
+                  <span class="status-badge badge-pending"><i class="bi bi-clock"></i> Pending</span>
+                {% elif a.status == 'Approved' %}
+                  <span class="status-badge badge-approved"><i class="bi bi-check-circle"></i> Approved</span>
+                {% else %}
+                  <span class="status-badge badge-rejected"><i class="bi bi-x-circle"></i> Rejected</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="text-center py-4 text-muted">
+        <i class="bi bi-calendar-x" style="font-size:2.5rem;"></i>
+        <p class="mt-2 mb-0">No appointments yet.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+{% endblock %}

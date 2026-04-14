@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+{% block title %}Doctor Dashboard — MediCare{% endblock %}
+{% block meta_description %}Manage patient appointments from your personal doctor dashboard.{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+  <!-- ── Welcome Banner ─────────────────────────────────────────────────── -->
+  <div class="card border-0 mb-4 text-white"
+       style="background: linear-gradient(135deg,#0a2e2e 0%,#0d6b5e 100%); border-radius:1rem;">
+    <div class="card-body p-4 d-flex flex-wrap align-items-center gap-3">
+      <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+           style="width:68px;height:68px;background:rgba(255,255,255,.15);">
+        <i class="bi bi-stethoscope fs-2"></i>
+      </div>
+      <div>
+        <h1 class="h4 fw-bold mb-1">Welcome, {{ doctor.name }} 🩺</h1>
+        <p class="mb-0 opacity-75">{{ doctor.specialization }} &bull; {{ doctor.experience }} yrs experience
+          &bull;
+          <span class="badge {{ 'bg-success' if doctor.availability == 'Available' else 'bg-warning text-dark' }}">
+            {{ doctor.availability }}
+          </span>
+        </p>
+      </div>
+      <a href="{{ url_for('doctor_logout') }}" class="btn btn-outline-light btn-sm ms-auto">
+        <i class="bi bi-box-arrow-right me-1"></i> Logout
+      </a>
+    </div>
+  </div>
+
+  <!-- ── Stats ──────────────────────────────────────────────────────────── -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-sm-4">
+      <a href="{{ url_for('doctor_dashboard', status='Pending') }}" class="text-decoration-none">
+        <div class="card border-0 h-100 text-center shadow-sm"
+             style="background:#fff8e1; border-left:4px solid #ffc107 !important; border-radius:.75rem;">
+          <div class="card-body py-4">
+            <i class="bi bi-hourglass-split fs-2 text-warning mb-2 d-block"></i>
+            <div class="display-6 fw-bold text-warning">{{ pending_count }}</div>
+            <small class="text-muted">Pending</small>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-sm-4">
+      <a href="{{ url_for('doctor_dashboard', status='Approved') }}" class="text-decoration-none">
+        <div class="card border-0 h-100 text-center shadow-sm"
+             style="background:#e8f5e9; border-left:4px solid #28a745 !important; border-radius:.75rem;">
+          <div class="card-body py-4">
+            <i class="bi bi-check-circle fs-2 text-success mb-2 d-block"></i>
+            <div class="display-6 fw-bold text-success">{{ approved_count }}</div>
+            <small class="text-muted">Approved</small>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-sm-4">
+      <a href="{{ url_for('doctor_dashboard', status='Rejected') }}" class="text-decoration-none">
+        <div class="card border-0 h-100 text-center shadow-sm"
+             style="background:#fdecea; border-left:4px solid #dc3545 !important; border-radius:.75rem;">
+          <div class="card-body py-4">
+            <i class="bi bi-x-circle fs-2 text-danger mb-2 d-block"></i>
+            <div class="display-6 fw-bold text-danger">{{ rejected_count }}</div>
+            <small class="text-muted">Rejected</small>
+          </div>
+        </div>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- ── Filter Tabs ─────────────────────────────────────────────────────── -->
+  <div class="card border-0 shadow-sm" style="border-radius:1rem;">
+    <div class="card-header bg-white border-0 pt-4 pb-0 px-4">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h2 class="h5 fw-semibold mb-0">
+          <i class="bi bi-calendar2-week me-2 text-success"></i>
+          Appointment Requests
+        </h2>
+        <!-- Filter buttons -->
+        <div class="btn-group btn-group-sm" role="group" aria-label="Filter appointments">
+          {% for tab in ['All', 'Pending', 'Approved', 'Rejected'] %}
+          <a href="{{ url_for('doctor_dashboard', status=tab) }}"
+             class="btn {{ 'btn-success' if status_filter == tab else 'btn-outline-secondary' }}">
+            {{ tab }}
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="card-body p-0">
+      {% if appointments %}
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0" id="appointmentsTable">
+          <thead class="table-light text-uppercase" style="font-size:.78rem; letter-spacing:.05em;">
+            <tr>
+              <th class="ps-4">#</th>
+              <th><i class="bi bi-person me-1"></i>Patient</th>
+              <th><i class="bi bi-telephone me-1"></i>Phone</th>
+              <th><i class="bi bi-calendar me-1"></i>Date</th>
+              <th><i class="bi bi-clock me-1"></i>Slot</th>
+              <th>Status</th>
+              <th class="text-center pe-4">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for a in appointments %}
+            <tr>
+              <td class="ps-4 text-muted" style="font-size:.85rem;">{{ a.id }}</td>
+              <td class="fw-semibold">{{ a.patient_name }}</td>
+              <td class="text-muted">{{ a.patient_phone }}</td>
+              <td>{{ a.appointment_date }}</td>
+              <td>
+                <span class="badge rounded-pill
+                  {{ 'bg-info text-dark' if a.time_slot == 'Morning'
+                     else 'bg-warning text-dark' if a.time_slot == 'Afternoon'
+                     else 'bg-secondary' }}">
+                  <i class="bi bi-clock me-1"></i>{{ a.time_slot }}
+                </span>
+              </td>
+              <td>
+                <span class="badge rounded-pill
+                  {{ 'bg-warning text-dark' if a.status == 'Pending'
+                     else 'bg-success'       if a.status == 'Approved'
+                     else 'bg-danger' }}">
+                  {{ a.status }}
+                </span>
+              </td>
+              <td class="text-center pe-4">
+                {% if a.status == 'Pending' %}
+                <div class="d-flex justify-content-center gap-2">
+                  <!-- Approve -->
+                  <form method="POST"
+                        action="{{ url_for('doctor_approve', appt_id=a.id) }}"
+                        onsubmit="return confirm('Approve this appointment?')">
+                    <button type="submit"
+                            class="btn btn-success btn-sm px-3"
+                            id="approve-{{ a.id }}">
+                      <i class="bi bi-check-lg me-1"></i>Approve
+                    </button>
+                  </form>
+                  <!-- Reject -->
+                  <form method="POST"
+                        action="{{ url_for('doctor_reject', appt_id=a.id) }}"
+                        onsubmit="return confirm('Reject this appointment?')">
+                    <button type="submit"
+                            class="btn btn-danger btn-sm px-3"
+                            id="reject-{{ a.id }}">
+                      <i class="bi bi-x-lg me-1"></i>Reject
+                    </button>
+                  </form>
+                </div>
+                {% else %}
+                <span class="text-muted" style="font-size:.85rem;">—</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      {% else %}
+      <div class="text-center py-5">
+        <i class="bi bi-calendar-x fs-1 text-muted mb-3 d-block"></i>
+        <p class="text-muted mb-0">No appointments found
+          {% if status_filter != 'All' %} with status <strong>{{ status_filter }}</strong>{% endif %}.
+        </p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+{% endblock %}

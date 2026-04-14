@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Admin Login — MediCare{% endblock %}
+{% block meta_description %}Admin portal login for MediCare hospital management system.{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper" style="background: linear-gradient(135deg, #0d1b2a 0%, #1a3a6c 100%);">
+  <div class="auth-card card fade-in-up">
+
+    <!-- Header -->
+    <div class="auth-header" style="background: linear-gradient(135deg, #0d1b2a, #1a3a6c);">
+      <i class="bi bi-shield-lock-fill auth-icon" style="color:#ffc107;"></i>
+      <h2 class="h4 fw-bold mb-1">Admin Portal</h2>
+      <p class="mb-0" style="opacity:.85; font-size:.9rem;">Restricted access — authorised personnel only</p>
+      <span class="admin-tag mt-2 d-inline-block">🛡️ ADMIN</span>
+    </div>
+
+    <!-- Body -->
+    <div class="auth-body">
+      <form method="POST" action="{{ url_for('admin_login') }}">
+
+        <div class="mb-3">
+          <label class="form-label" for="username">Admin Username</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+            <input type="text" class="form-control" id="username" name="username"
+                   placeholder="Enter admin username" required autocomplete="username" />
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+            <input type="password" class="form-control" id="password" name="password"
+                   placeholder="Enter password" required autocomplete="current-password" />
+            <button class="btn btn-outline-secondary" type="button" id="togglePwd" tabindex="-1">
+              <i class="bi bi-eye" id="toggleIcon"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-warning w-100 py-2 fw-bold text-dark">
+          <i class="bi bi-shield-check me-1"></i> Sign In as Admin
+        </button>
+      </form>
+
+      <hr class="my-3" />
+      <p class="text-center text-muted mb-0" style="font-size:.85rem;">
+        <a href="{{ url_for('login') }}" class="text-muted">
+          <i class="bi bi-arrow-left me-1"></i> Back to Patient Login
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.getElementById('togglePwd').addEventListener('click', function () {
+    const pwd  = document.getElementById('password');
+    const icon = document.getElementById('toggleIcon');
+    pwd.type = pwd.type === 'password' ? 'text' : 'password';
+    icon.className = pwd.type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';
+  });
+</script>
+{% endblock %}

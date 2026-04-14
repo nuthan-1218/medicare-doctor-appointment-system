@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block title %}Book Appointment — MediCare{% endblock %}
+{% block meta_description %}Book an appointment with {{ doctor.name }} at MediCare hospital.{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <h1><i class="bi bi-calendar-plus-fill me-2"></i>Book an Appointment</h1>
+    <p>Select your preferred date and time slot below.</p>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+
+      <!-- Doctor Info Card -->
+      <div class="card border-0 shadow-sm mb-4 fade-in-up">
+        <div class="card-body d-flex align-items-center gap-4 p-4">
+          <div class="doctor-avatar mb-0 flex-shrink-0" style="width:64px; height:64px; font-size:1.8rem; border-radius:50%; background:var(--primary-light); display:flex; align-items:center; justify-content:center;">
+            <i class="bi bi-person-fill text-primary"></i>
+          </div>
+          <div>
+            <h5 class="fw-bold mb-1">{{ doctor.name }}</h5>
+            <p class="text-primary fw-semibold mb-1" style="font-size:.9rem;">{{ doctor.specialization }}</p>
+            <span class="text-muted" style="font-size:.85rem;">
+              <i class="bi bi-award-fill text-warning me-1"></i>{{ doctor.experience }} years experience
+            </span>
+          </div>
+          <div class="ms-auto">
+            <span class="status-badge badge-approved">
+              <i class="bi bi-check-circle-fill"></i> Available
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Booking Form -->
+      <div class="card border-0 shadow-sm fade-in-up" style="animation-delay:.1s;">
+        <div class="card-header">
+          <i class="bi bi-calendar2-week me-2"></i>Select Appointment Details
+        </div>
+        <div class="card-body p-4">
+          <form id="bookingForm" method="POST" action="{{ url_for('book_appointment', doctor_id=doctor.id) }}" novalidate>
+
+            <div class="mb-4">
+              <label class="form-label" for="appointment_date">
+                <i class="bi bi-calendar3 text-primary me-1"></i>Appointment Date
+              </label>
+              <input type="date" class="form-control form-control-lg" id="appointment_date"
+                     name="appointment_date" min="{{ today }}" required />
+              <div class="form-text">Select today or any future date.</div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label" for="time_slot">
+                <i class="bi bi-clock text-primary me-1"></i>Time Slot
+              </label>
+              <select class="form-select form-select-lg" id="time_slot" name="time_slot" required>
+                <option value="">-- Choose a time slot --</option>
+                <option value="Morning">🌅 Morning (9:00 AM – 12:00 PM)</option>
+                <option value="Afternoon">☀️ Afternoon (12:00 PM – 4:00 PM)</option>
+                <option value="Evening">🌙 Evening (4:00 PM – 7:00 PM)</option>
+              </select>
+              <div class="form-text">Each slot is unique per doctor per day.</div>
+            </div>
+
+            <!-- Info box -->
+            <div class="alert alert-info d-flex gap-2 align-items-start" style="border-radius:var(--radius-sm);">
+              <i class="bi bi-info-circle-fill mt-1 flex-shrink-0"></i>
+              <div style="font-size:.88rem;">
+                Your appointment will be set to <strong>Pending</strong> and confirmed
+                once the admin approves it. You can track the status on your Dashboard.
+              </div>
+            </div>
+
+            <div class="d-flex gap-3 mt-2">
+              <button type="submit" class="btn btn-primary flex-grow-1 py-2 fw-semibold">
+                <i class="bi bi-check-circle me-1"></i> Confirm Booking
+              </button>
+              <a href="{{ url_for('doctors') }}" class="btn btn-outline-secondary px-4">
+                <i class="bi bi-arrow-left me-1"></i> Back
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
